@@ -103,56 +103,63 @@ function initRouter() {
    2. MODAL SYSTEMS: ATS RESUME & PROJECT DEEP DIVE
    ========================================================================== */
 const projectDetails = {
-  tailorflow: {
-    title: "TailorFlow — Full-Stack Smart Tailor Management System",
-    category: "Full-Stack • Hybrid DB",
-    date: "Jul 2026 – Present",
-    status: "Featured Project",
-    image: "assets/images/tailorflow.png",
-    overview: "TailorFlow is a bespoke tailor management system designed to eliminate manual bookkeeping by coordinating structured business data and dynamic order-tracking.",
-    architecture: [
-      "Developing a Flask backend that handles customer management, order tracking, and measurement records through structured CRUD operations.",
-      "Integrating a hybrid database layer using MySQL for core structured business data (customers, orders) and MongoDB for dynamic order-tracking and activity logs.",
-      "Coordinating MySQL and MongoDB through a unified Flask backend to streamline tailoring operations, keeping relational business data and document-based tracking data in sync across the application."
-    ],
-    techStack: ["Python", "Flask", "MySQL", "MongoDB", "HTML", "CSS", "JavaScript", "Git", "GitHub"],
-    github: "https://github.com/Hetavi2102/TailorFlow"
-  },
   contractlens: {
-    title: "ContractLens — Privacy-Safe AI for Detecting High-Risk Clauses",
-    category: "AI & NLP • Flask",
-    date: "Jul 2026 – Present",
-    status: "Active Project",
+    title: "ContractLens — AI Legal Compliance Platform",
+    category: "AI & NLP • RAG Pipeline",
+    date: "Jul 2026 – Oct 2026",
+    status: "Completed",
+    statusClass: "done",
+    role: "NLP & Retrieval Engine Developer (4-member team)",
     image: "assets/images/contractlens.png",
-    overview: "ContractLens is an AI-powered legal contract assistant that protects parties by automating risk analysis, summarization, and clause extraction without compromising privacy.",
+    overview: "AI Legal Compliance Platform that automates legal contract review using a privacy-safe RAG pipeline, semantic statute mapping, and parallelized risk classification.",
     architecture: [
-      "Developing an AI-powered Flask application that automates legal contract analysis using Natural Language Processing (NLP), Retrieval-Augmented Generation (RAG), and Large Language Models (LLMs).",
-      "Building clause-level analysis features including clause extraction, contract summarization, and risk classification to help identify high-risk terms in agreements.",
-      "Implementing semantic search over contract text using FAISS embeddings, alongside secure PDF processing with PyMuPDF for reliable text extraction from legal documents."
+      "Built the NLP and embedding layer of a legal RAG pipeline: parsed contracts with PyMuPDF and spaCy, generated embeddings with Sentence-Transformers (all-MiniLM-L6-v2), and indexed them in FAISS for fast clause retrieval.",
+      "Developed semantic risk-tagging that maps retrieved clauses to Indian statutes (Model Rent Control Act 1999, Indian Contract Act 1872, Transfer of Property Act 1882) and flags 7 high-risk categories, including indemnity, unfair penalties, and unilateral termination, using grounded Gemini prompts.",
+      "Co-engineered an NLP-based PII sanitizer that redacts Aadhaar, PAN, phone, and bank details before any text is sent to the cloud LLM.",
+      "Benchmarked on 50 annotated clauses (49/50 correct, 98%) and cut analysis time from 60s+ to under 5s through multi-threaded parallel execution."
     ],
-    techStack: ["Python", "Flask", "HTML", "CSS", "JavaScript", "PyMuPDF", "spaCy", "FAISS", "LLM API", "Git"],
+    techStack: ["Python", "Flask", "PyMuPDF", "spaCy", "Sentence-Transformers", "FAISS", "Gemini API", "Git"],
     github: "https://github.com/Hetavi2102/ContractLens"
   },
   smartshelf: {
-    title: "SmartShelf — Inventory Management & Optimization System",
-    category: "Machine Learning • Analytics",
+    title: "SmartShelf — Inventory Management & Demand Forecasting",
+    category: "ML & Time-Series Forecasting",
     date: "Sep 2025 – Nov 2025",
     status: "Completed",
+    statusClass: "done",
+    role: "Team of 4",
     image: "assets/images/smartshelf.png",
-    overview: "SmartShelf solves stockout dilemmas by combining real-time inventory tracking with predictive machine learning demand forecasting.",
+    overview: "Inventory management and demand forecasting platform that converts historical sales logs into actionable replenishment alerts and automated purchase orders.",
     architecture: [
-      "Developed an inventory management system that tracks and optimizes stock levels using machine learning.",
-      "Designed an interactive Streamlit dashboard to monitor inventory levels and provide real-time inventory insights.",
-      "Implemented a demand forecasting model using the XGBoost algorithm to improve inventory stock optimization."
+      "Designed an interactive Streamlit stock-alert dashboard that turns historical sales logs into safety stock, Reorder Points (ROP), and Economic Order Quantities (EOQ), showing what to reorder and when.",
+      "Engineered a multi-scale LightGBM time-series forecasting model with 90+ lag, rolling-mean, and EWMA features, attaining a 13.93% validation SMAPE (a ~28% error reduction over the 19.34% last-week sales baseline).",
+      "Implemented automated ABC inventory classification and purchase order generation to prioritize high-value stock replenishment."
     ],
-    techStack: ["Python", "Streamlit", "XGBoost", "Pandas", "NumPy", "Scikit-learn"],
+    techStack: ["Python", "Streamlit", "LightGBM", "Pandas", "NumPy", "Scikit-learn"],
     github: "https://github.com/Hetavi2102/SmartShelf"
+  },
+  tailorflow: {
+    title: "TailorFlow — Full-Stack Tailor Management System",
+    category: "Full-Stack • Hybrid DB",
+    date: "Jul 2026 – Nov 2026",
+    status: "Completed",
+    statusClass: "done",
+    image: "assets/images/tailorflow.png",
+    overview: "Full-stack tailor management web application combining a normalized relational database with a document activity log to manage customers, garment measurements, multi-item orders, payments, and deliveries.",
+    architecture: [
+      "Built a Flask web app (12 server-rendered pages) to manage customers, garment-specific measurements, multi-item orders, payments, and delivery tracking.",
+      "Designed a hybrid data layer: a normalized 6-table MySQL schema (customers, measurements, orders, order items, payments, images) plus MongoDB Atlas for an order activity timeline.",
+      "Implemented a dashboard with SQL aggregates for pending orders, payments collected, and outstanding balance, plus image uploads for reference photos."
+    ],
+    techStack: ["Python", "Flask", "MySQL", "MongoDB Atlas", "HTML", "CSS", "JavaScript", "Git"],
+    github: "https://github.com/Hetavi2102/TailorFlow"
   },
   billdecoder: {
     title: "AI Bill Decoder — Automated Invoice Analyzer",
     category: "AI OCR • Computer Vision",
     date: "2026",
     status: "AI Project",
+    statusClass: "active",
     image: "assets/images/billdecoder.png",
     overview: "AI Bill Decoder simplifies complex utility and retail bills by extracting charges via OCR and using GenAI to explain each line item and flag hidden surcharges.",
     architecture: [
@@ -216,9 +223,9 @@ function initModals() {
           <img src="${data.image}" alt="${data.title}" style="width:100%; height:100%; object-fit:cover;">
         </div>
         <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <span style="font-size:0.78rem; color:var(--text-dim); font-weight:600;">${data.date}</span>
-            <span class="project-status active">${data.status}</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
+            <span style="font-size:0.78rem; color:var(--text-dim); font-weight:600;">${data.date}${data.role ? ` • ${data.role}` : ''}</span>
+            <span class="project-status ${data.statusClass || 'active'}">${data.status}</span>
           </div>
           <p style="font-size:0.86rem; color:var(--text-muted); line-height:1.55; margin-bottom:12px;">${data.overview}</p>
           
